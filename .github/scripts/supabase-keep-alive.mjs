@@ -52,6 +52,10 @@ export async function checkDatabase(config, {
         } catch (error) {
             // Never log fetch URLs, keys, raw responses or user records.
             reason = error instanceof Error ? error.message : 'Request failed';
+            const networkCode = error?.cause?.code;
+            if (typeof networkCode === 'string' && /^[A-Z][A-Z0-9_]+$/.test(networkCode)) {
+                reason += ' (' + networkCode + ')';
+            }
             if (error.retryable === false) throw new Error(reason);
             report(`Health check attempt ${attempt}/${attempts} failed: ${reason}`);
             if (attempt < attempts) await sleep(5000 * attempt);

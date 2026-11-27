@@ -2,8 +2,8 @@ name: Supabase Keep Alive
 
 on:
   schedule:
-    # Original schedule: every third calendar day, at 21:00 UTC.
-    - cron: "0 21 */3 * *"
+    # Check daily and avoid the start of the hour, when scheduled runs can be delayed.
+    - cron: "23 21 * * *"
   workflow_dispatch:
   push:
     branches: [main]
